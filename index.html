@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html>
 <head>
@@ -8,11 +7,15 @@
 
 <style>
 body{
-  text-align:center;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  margin:0;
   font-family:Arial, sans-serif;
-  margin-top:100px;
-  background:#fff0f5;
-  overflow:hidden;
+  background:#ffe6f0;
+  text-align:center;
 }
 button{
   padding:12px 25px;
@@ -21,7 +24,7 @@ button{
   cursor:pointer;
 }
 #message{
-  margin-top:30px;
+  margin-top:20px;
   font-size:20px;
   color:#d63384;
   font-weight:bold;
@@ -31,4 +34,37 @@ button{
 
 <body>
 
-<h1>Will You Be My Valentine, Sabnur? ❤️</
+<h1>Will You Be My Valentine, Sabnur? ❤️</h1>
+
+<div>
+  <button onclick="showLove()">Yes 💖</button>
+  <button id="noBtn">No 😅</button>
+</div>
+
+<div id="message"></div>
+
+<script>
+function showLove(){
+  document.getElementById("message").innerHTML =
+  "Awwww Sabnur 😍💘 I knew it! Tum to secretly mujhe hi choose karogi 😌❤️✨";
+}
+
+var noBtn = document.getElementById("noBtn");
+
+function moveBtn(){
+  var x = Math.random() * (window.innerWidth - 120);
+  var y = Math.random() * (window.innerHeight - 60);
+  noBtn.style.position = "absolute";
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+
+  document.getElementById("message").innerHTML =
+  "Arey Sabnur 😜 'No' click karke bach nahi paogi 😂💖 Dil to already haan bol chuka hai ❤️";
+}
+
+noBtn.addEventListener("click", moveBtn);
+noBtn.addEventListener("touchstart", moveBtn);
+</script>
+
+</body>
+</html>
