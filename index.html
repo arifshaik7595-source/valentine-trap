@@ -1,48 +1,16 @@
-<!DOCTYPE html>
-<html>
-<head>
-  <title>Valentine Trap ❤️</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <style>
-    body{
-      text-align:center;
-      font-family:sans-serif;
-      margin-top:100px;
-      background:#fff0f5;
-    }
-    h1{
-      font-size:28px;
-    }
-    button{
-      padding:10px 20px;
-      font-size:18px;
-      margin:10px;
-      cursor:pointer;
-    }
-    #message{
-      margin-top:30px;
-      font-size:20px;
-      color:#d63384;
-      font-weight:bold;
-    }
-  </style>
-</head>
-<body>
 
-  <h1>Will You Be My Valentine? ❤️</h1>
+<script>
+function yes(){
+  document.getElementById("message").innerHTML =
+  "Awwww 😍💖 I knew it! Tum to secretly mujhe hi choose karogi 😌✨❤️";
+}
 
-  <button onclick="yes()">Yes 💖</button>
-  <button id="noBtn" onmouseover="moveButton()">No 😅</button>
-
-  <div id="message"></div>
-
-  <script>
-    function yes(){
-      document.getElementById("message").innerHTML =
-      "Awwww 😍💘 I knew it! Tum to secretly mujhe hi choose karogi 😌❤️✨";
-    }
-
-    function moveButton(){
-      var btn = document.getElementById("noBtn");
-      var x = Math.random() * 300;
-      var y = Math.random() * 300;
+function moveButton(){
+  var btn = document.getElementById("noBtn");
+  var x = Math.random() * 300;
+  var y = Math.random() * 300;
+  btn.style.position = "absolute";
+  btn.style.left = x + "px";
+  btn.style.top = y + "px";
+}
+</script>
